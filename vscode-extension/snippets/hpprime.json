@@ -1,0 +1,60 @@
+{
+  "Clear screen": {
+    "prefix": "hpclear",
+    "body": ["fillrect(0, 0, 0, 320, 240, ${1:0xFFFFFF}, ${1:0xFFFFFF})"],
+    "description": "Fill G0 (the 320x240 screen) with one color"
+  },
+  "Text": {
+    "prefix": "hptext",
+    "body": ["textout(0, ${1:10}, ${2:10}, ${3:\"text\"}, ${4:0x000000})"],
+    "description": "Draw text on the screen"
+  },
+  "Wait for key": {
+    "prefix": "hpwait",
+    "body": ["key = eval(\"WAIT(0)\")"],
+    "description": "Wait for a key press and return its number"
+  },
+  "Key constants": {
+    "prefix": "hpkeys",
+    "body": [
+      "# Key numbers as returned by GETKEY; keyboard() sets bit n while key n is held.",
+      "KEY_UP, KEY_LEFT, KEY_RIGHT, KEY_DOWN = 2, 7, 8, 12",
+      "KEY_ESC, KEY_DEL, KEY_ENTER = 4, 19, 30",
+      "",
+      "def pressed(key):",
+      "    return keyboard() & (1 << key)"
+    ],
+    "description": "Common HP Prime key numbers and a pressed() helper"
+  },
+  "Game loop": {
+    "prefix": "hploop",
+    "body": [
+      "# Draw off-screen in G1, then copy to the screen in one go to avoid flicker.",
+      "dimgrob(1, 320, 240, 0)",
+      "while True:",
+      "    keys = keyboard()",
+      "    if keys & (1 << 4):          # Esc",
+      "        break",
+      "    fillrect(1, 0, 0, 320, 240, ${1:0x000000}, ${1:0x000000})",
+      "    $0",
+      "    blit(0, 0, 0, 1)",
+      "    eval(\"WAIT(0.02)\")"
+    ],
+    "description": "Double-buffered game loop that exits on Esc"
+  },
+  "Message box": {
+    "prefix": "hpmsg",
+    "body": ["eval('MSGBOX(\"${1:Hello}\")')"],
+    "description": "Show a PPL message box"
+  },
+  "Choose menu": {
+    "prefix": "hpchoose",
+    "body": ["choice = eval('X:=0;CHOOSE(X,\"${1:Title}\",\"${2:One}\",\"${3:Two}\")')  # 1-based, 0 if cancelled"],
+    "description": "Pop-up menu using PPL CHOOSE"
+  },
+  "Ticks timer": {
+    "prefix": "hpticks",
+    "body": ["t0 = eval(\"ticks\")", "$0", "elapsed_ms = eval(\"ticks\") - t0"],
+    "description": "Measure elapsed milliseconds"
+  }
+}

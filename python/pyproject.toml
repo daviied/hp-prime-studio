@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpprime-desktop"
+version = "0.1.0"
+description = "Desktop stand-in for the HP Prime 'hpprime' Python module, so calculator code imports and runs on a PC."
+requires-python = ">=3.8"
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["hpprime"]
+py-modules = ["hpprime_stub"]
+
+[tool.setuptools.package-data]
+hpprime = ["py.typed"]

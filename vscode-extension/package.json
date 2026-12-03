@@ -1,0 +1,479 @@
+{
+  "name": "hp-prime-studio",
+  "displayName": "HP Prime Studio",
+  "description": "Create Python apps for the HP Prime G2, edit them in VS Code, and send them to the calculator.",
+  "version": "0.7.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "hp prime",
+    "calculator",
+    "micropython",
+    "hpprime"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hpprime.newApp",
+        "title": "New App",
+        "category": "HP Prime",
+        "icon": "$(add)"
+      },
+      {
+        "command": "hpprime.addFile",
+        "title": "Add Python File to App",
+        "category": "HP Prime",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "hpprime.build",
+        "title": "Build App",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.send",
+        "title": "Send App to Calculator",
+        "category": "HP Prime",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "hpprime.sendUsb",
+        "title": "Send App over USB",
+        "category": "HP Prime",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "hpprime.sendConnectivityKit",
+        "title": "Send App to Connectivity Kit",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.sendVirtual",
+        "title": "Send App to Virtual Calculator",
+        "category": "HP Prime",
+        "icon": "$(device-desktop)"
+      },
+      {
+        "command": "hpprime.runOnPC",
+        "title": "Run App on This PC",
+        "category": "HP Prime",
+        "icon": "$(play)"
+      },
+      {
+        "command": "hpprime.calculatorInfo",
+        "title": "Check USB Connection",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.configureIntelliSense",
+        "title": "Set Up hpprime IntelliSense",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.openBuildFolder",
+        "title": "Open Build Folder",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.installUsbSupport",
+        "title": "Install USB Support (hidapi)",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.refreshCalculator",
+        "title": "Refresh Calculator Connection",
+        "category": "HP Prime",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hpprime.refreshApps",
+        "title": "Refresh Apps",
+        "category": "HP Prime",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hpprime.showLog",
+        "title": "Show Log",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.focusSidebar",
+        "title": "Show HP Prime Sidebar",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.receiveVirtual",
+        "title": "Receive App from Virtual Calculator",
+        "category": "HP Prime",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "hpprime.openVirtualCalculator",
+        "title": "Open Virtual Calculator",
+        "category": "HP Prime",
+        "icon": "$(device-desktop)"
+      },
+      {
+        "command": "hpprime.deleteApp",
+        "title": "Delete App",
+        "category": "HP Prime",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "hpprime.setIcon",
+        "title": "Set App Icon...",
+        "category": "HP Prime",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "hpprime.createSharedLibrary",
+        "title": "Create Shared Folder",
+        "category": "HP Prime",
+        "icon": "$(library)"
+      },
+      {
+        "command": "hpprime.useShared",
+        "title": "Choose Shared Folders...",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.sendAll",
+        "title": "Send All Apps",
+        "category": "HP Prime",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "hpprime.setSharedFolder",
+        "title": "Set Shared Folder Location...",
+        "category": "HP Prime",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "hpprime.newSharedLibrary",
+        "title": "New Library Folder",
+        "category": "HP Prime",
+        "icon": "$(new-folder)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "hpprime.runOnPC",
+          "when": "hpprime.inApp && resourceExtname == .py",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.sendUsb",
+          "when": "hpprime.inApp",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "hpprime.addFile",
+          "when": "explorerResourceIsFolder",
+          "group": "hpprime@1"
+        },
+        {
+          "command": "hpprime.send",
+          "when": "resourceFilename == prime.json",
+          "group": "hpprime@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "hpprime.newApp",
+          "when": "view == hpprime.apps",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.receiveVirtual",
+          "when": "view == hpprime.apps",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.refreshApps",
+          "when": "view == hpprime.apps",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hpprime.refreshCalculator",
+          "when": "view == hpprime.calculator",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.createSharedLibrary",
+          "when": "view == hpprime.apps",
+          "group": "1_shared@1"
+        },
+        {
+          "command": "hpprime.sendAll",
+          "when": "view == hpprime.apps",
+          "group": "1_shared@2"
+        },
+        {
+          "command": "hpprime.setSharedFolder",
+          "when": "view == hpprime.apps",
+          "group": "1_shared@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "hpprime.runOnPC",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "inline@1"
+        },
+        {
+          "command": "hpprime.sendUsb",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "inline@2"
+        },
+        {
+          "command": "hpprime.addFile",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "inline@3"
+        },
+        {
+          "command": "hpprime.sendVirtual",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "inline@4"
+        },
+        {
+          "command": "hpprime.sendUsb",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "1_send@1"
+        },
+        {
+          "command": "hpprime.sendVirtual",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "1_send@2"
+        },
+        {
+          "command": "hpprime.sendConnectivityKit",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "1_send@3"
+        },
+        {
+          "command": "hpprime.runOnPC",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "2_run@1"
+        },
+        {
+          "command": "hpprime.addFile",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "hpprime.build",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "hpprime.openBuildFolder",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "3_edit@3"
+        },
+        {
+          "command": "hpprime.receiveVirtual",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "1_send@4"
+        },
+        {
+          "command": "hpprime.deleteApp",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "9_delete@1"
+        },
+        {
+          "command": "hpprime.setIcon",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "3_edit@0"
+        },
+        {
+          "command": "hpprime.addFile",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "inline@1"
+        },
+        {
+          "command": "hpprime.sendAll",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "inline@3"
+        },
+        {
+          "command": "hpprime.addFile",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "1_edit@1"
+        },
+        {
+          "command": "hpprime.sendAll",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "1_edit@2"
+        },
+        {
+          "command": "hpprime.useShared",
+          "when": "view == hpprime.apps && viewItem == app",
+          "group": "3_edit@4"
+        },
+        {
+          "command": "hpprime.newSharedLibrary",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "inline@2"
+        },
+        {
+          "command": "hpprime.newSharedLibrary",
+          "when": "view == hpprime.apps && viewItem == shared",
+          "group": "1_edit@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "hpprime.sendUsb",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "hpprime.inApp"
+      },
+      {
+        "command": "hpprime.runOnPC",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "hpprime.inApp"
+      }
+    ],
+    "configuration": {
+      "title": "HP Prime",
+      "properties": {
+        "hpprime.sendTarget": {
+          "type": "string",
+          "enum": [
+            "usb",
+            "ask",
+            "virtualCalculator",
+            "connectivityKit"
+          ],
+          "enumDescriptions": [
+            "Send straight to the calculator on USB",
+            "Ask every time",
+            "Install into the HP Prime Virtual Calculator",
+            "Put the app in the Connectivity Kit's Content panel"
+          ],
+          "default": "usb",
+          "description": "Where 'Send App to Calculator' and the status-bar rocket deliver the app."
+        },
+        "hpprime.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python used to run apps on this PC and for USB transfers. Empty means 'python', falling back to the 'py' launcher on Windows."
+        },
+        "hpprime.virtualCalculatorPath": {
+          "type": "string",
+          "default": "",
+          "description": "Virtual Calculator app folder. Empty means Documents/HP Prime/Calculators/Prime."
+        },
+        "hpprime.connectivityKitPath": {
+          "type": "string",
+          "default": "",
+          "description": "Connectivity Kit folder. Empty means Documents/HP Connectivity Kit."
+        },
+        "hpprime.usbCompress": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use the zlib-compressed transfer format over USB. Try this if uncompressed sends are not accepted."
+        },
+        "hpprime.traceOnRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Print each hpprime call when running an app on this PC."
+        },
+        "hpprime.configureIntelliSense": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add the bundled hpprime library to python.analysis.extraPaths for workspaces with HP Prime apps."
+        },
+        "hpprime.virtualCalculatorExe": {
+          "type": "string",
+          "default": "",
+          "description": "Path to HPPrime.exe. Empty means the standard install location."
+        },
+        "hpprime.openVirtualCalculatorAfterSend": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the Virtual Calculator after sending an app to it."
+        },
+        "hpprime.restartVirtualCalculatorWithoutAsking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Close and reopen a running Virtual Calculator without asking when sending to it."
+        },
+        "hpprime.iconSize": {
+          "type": "integer",
+          "default": 38,
+          "minimum": 16,
+          "maximum": 128,
+          "description": "Width and height in pixels that Set App Icon scales images to. The Prime's built-in app icons are 38x38."
+        },
+        "hpprime.sharedFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Folder for shared code and libraries. Absolute, or relative to the workspace folder (for example `../shared` for a folder next to it). Empty means `shared` in the workspace folder. Each subfolder is a library that apps can use on their own."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "prime.json",
+        "url": "./prime.schema.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./snippets/hpprime.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hpprime",
+          "title": "HP Prime",
+          "icon": "media/prime.svg"
+        }
+      ]
+    },
+    "views": {
+      "hpprime": [
+        {
+          "id": "hpprime.apps",
+          "name": "Apps"
+        },
+        {
+          "id": "hpprime.calculator",
+          "name": "Calculator"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "hpprime.apps",
+        "contents": "No HP Prime apps in this workspace yet.\n[Create App](command:hpprime.newApp)\nOr open a folder that already has apps:\n[Open Folder](command:workbench.action.files.openFolder)",
+        "when": "workspaceFolderCount > 0"
+      },
+      {
+        "view": "hpprime.apps",
+        "contents": "Open a folder to keep your HP Prime apps in, or create a new app.\n[Open Folder](command:workbench.action.files.openFolder)\n[Create App](command:hpprime.newApp)",
+        "when": "workspaceFolderCount == 0"
+      }
+    ]
+  }
+}

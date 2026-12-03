@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HP Prime app manifest",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "App name as it appears in the calculator's Application Library.",
+      "maxLength": 32,
+      "pattern": "^[^\\\\/:*?\"<>|&]+$"
+    },
+    "entry": {
+      "type": "string",
+      "default": "main.py",
+      "description": "File that runs when the app starts. The Prime runs main.py; use another name only together with \"main\"."
+    },
+    "src": {
+      "type": "string",
+      "default": "src",
+      "description": "Folder whose files are copied into the app. Subfolders are flattened."
+    },
+    "icon": {
+      "type": "string",
+      "default": "icon.png",
+      "description": "Optional 38x38 PNG used as the app icon."
+    },
+    "note": {
+      "type": "string",
+      "default": "note.txt",
+      "description": "Optional text file used as the app note."
+    },
+    "main": {
+      "type": "string",
+      "default": "",
+      "description": "Advanced: text of the Python app's symbolic-view 'Main' entry, e.g. \"import game\". Leave empty to run main.py."
+    },
+    "shared": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "../shared"
+      ],
+      "description": "Folders of shared .py files (relative to this app) copied into the app on every build. The app's own files win if names clash."
+    }
+  }
+}

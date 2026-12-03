@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+*.pyc
+build/
+# synced from python/ by package_extension.py
+vscode-extension/python/

@@ -1,0 +1,7 @@
+{
+  "name": "Bounce",
+  "entry": "main.py",
+  "src": "src",
+  "icon": "icon.png",
+  "note": "note.txt"
+}
