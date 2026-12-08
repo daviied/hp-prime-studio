@@ -94,6 +94,31 @@ function runPrimelink(configuredPython, toolPath, args) {
   });
 }
 
+// Run a Python script that prints one JSON line, feeding `input` on stdin.
+function runPythonJson(configuredPython, args, input) {
+  const candidates = pythonCandidates(configuredPython);
+  return new Promise((resolve) => {
+    const attempt = (i) => {
+      const [exe, pre] = candidates[i];
+      const child = execFile(exe, [...pre, ...args], { timeout: 60000, windowsHide: true, maxBuffer: 16 * 1024 * 1024 },
+        (err, stdout, stderr) => {
+          if (err && err.code === 'ENOENT') {
+            if (i + 1 < candidates.length) return attempt(i + 1);
+            return resolve({ ok: false, error: 'Python was not found. Set hpprime.pythonPath to your python executable.' });
+          }
+          const line = (stdout || '').trim().split(/\r?\n/).pop() || '';
+          try {
+            resolve(JSON.parse(line));
+          } catch (_) {
+            resolve({ ok: false, error: (stderr || '').trim() || (err && err.message) || 'no output' });
+          }
+        });
+      child.stdin.end(input);
+    };
+    attempt(0);
+  });
+}
+
 // Start `primelink watch` and call onUpdate({ok, devices | error}) for each
 // change. Returns a function that stops the watcher.
 function watchDevices(configuredPython, toolPath, onUpdate) {
@@ -131,5 +156,5 @@ function pythonShellCommand(configured) {
 }
 
 module.exports = {
-  virtualCalculatorDir, connectivityKitDir, copyApp, runPrimelink, watchDevices, pythonShellCommand,
+  virtualCalculatorDir, connectivityKitDir, copyApp, runPrimelink, runPythonJson, watchDevices, pythonShellCommand,
 };

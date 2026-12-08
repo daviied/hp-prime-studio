@@ -5,6 +5,7 @@ const project = require('./lib/project');
 const deploy = require('./lib/deploy');
 const emulator = require('./lib/emulator');
 const emuview = require('./lib/emuview');
+const calcvault = require('./lib/calcvault');
 const { convertIcon } = require('./lib/icon');
 const { AppsProvider, CalculatorProvider } = require('./lib/sidebar');
 
@@ -1012,6 +1013,7 @@ function activate(context) {
   reg('hpprime.receiveVirtual', receiveFromEmulator);
   reg('hpprime.openVirtualCalculator', openEmulator);
   reg('hpprime.showEmulator', showEmulatorPanel);
+  calcvault.register(context, log);
   reg('hpprime.deleteApp', deleteApp);
   reg('hpprime.setIcon', setIcon);
   reg('hpprime.createSharedLibrary', createSharedLibrary);

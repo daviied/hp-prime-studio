@@ -49,6 +49,17 @@ Received apps keep their own settings in `base.hpapp`. Only Python apps can be r
 
 To make the emulator the default for 🚀 and `Ctrl+Alt+U`, set `hpprime.sendTarget` to `virtualCalculator`.
 
+## CalcVault
+
+Build calculators in your CalcVault web app and get their math as HP Prime Python, without leaving VS Code. Nothing is written into your apps: you copy the code where you want it.
+
+* **CalcVault panel:** the globe button in the **CalcVault** view opens the web app in VS Code. It works like the web app in a browser.
+* **Python for a calculator:** click a calculator in the **CalcVault** view, or use **</> Python for the Calculator Open in CalcVault** while it is open in the panel. The code opens in a read-only tab. Use **Copy** (or Ctrl+A, Ctrl+C) and paste it into an app. The program needs `HP.py` and `Registers.py` in the same app (your `shared/` folder has them).
+* **Changed the calculator?** Click **Update** on the Python tab. Code you already pasted stays as it is until you paste again.
+* **Sign-in:** the first time, VS Code asks for your CalcVault password. The session (30 days) is kept in VS Code's secret storage. The address comes from the CalcVault sync tool, or set `hpprime.calcvaultUrl`.
+* **The converter** is CalcVault's own (`hpprime2/sync/cvsync/pyexport.py`), run by the server. For a server without it, the extension runs the same file from your CalcVault checkout (`hpprime.calcvaultConverterPath`, default `~/security/calcvault/hpprime2/sync`).
+* **How the panel works:** your server does not allow itself to be framed, and its cookie is not sent to a framed page. So the extension runs a small proxy on `127.0.0.1` that holds the session cookie and removes the frame block for the panel only. Your server is not changed. Through a tunnel, VS Code forwards the proxy's port to your computer.
+
 ## Remote use (VS Code tunnel)
 
 Keep your code, the Virtual Calculator, and the calculator's USB cable on one Windows PC, and work from any other computer.

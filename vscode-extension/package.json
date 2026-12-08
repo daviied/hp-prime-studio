@@ -2,7 +2,7 @@
   "name": "hp-prime-studio",
   "displayName": "HP Prime Studio",
   "description": "Create Python apps for the HP Prime G2, edit them in VS Code, and send them to the calculator.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "publisher": "local",
   "license": "MIT",
   "engines": {
@@ -170,6 +170,51 @@
         "title": "Show Virtual Calculator in VS Code",
         "category": "HP Prime",
         "icon": "$(window)"
+      },
+      {
+        "command": "hpprime.cvOpenPanel",
+        "title": "Open CalcVault",
+        "category": "HP Prime",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "hpprime.cvShowPython",
+        "title": "Show as Python",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.cvCopyPython",
+        "title": "Copy Python",
+        "category": "HP Prime",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "hpprime.cvUpdatePython",
+        "title": "Update from CalcVault",
+        "category": "HP Prime",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "hpprime.cvPythonForOpen",
+        "title": "Python for the Calculator Open in CalcVault",
+        "category": "HP Prime",
+        "icon": "$(code)"
+      },
+      {
+        "command": "hpprime.cvRefresh",
+        "title": "Refresh CalcVault",
+        "category": "HP Prime",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hpprime.cvSignIn",
+        "title": "Sign In to CalcVault",
+        "category": "HP Prime"
+      },
+      {
+        "command": "hpprime.cvSetServer",
+        "title": "Set CalcVault Address...",
+        "category": "HP Prime"
       }
     ],
     "menus": {
@@ -183,6 +228,21 @@
           "command": "hpprime.sendUsb",
           "when": "hpprime.inApp",
           "group": "navigation@2"
+        },
+        {
+          "command": "hpprime.cvCopyPython",
+          "when": "resourceScheme == calcvault-py",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.cvUpdatePython",
+          "when": "resourceScheme == calcvault-py",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hpprime.cvPythonForOpen",
+          "when": "activeWebviewPanelId == hpprime.calcvault",
+          "group": "navigation@1"
         }
       ],
       "explorer/context": [
@@ -237,6 +297,31 @@
           "command": "hpprime.showEmulator",
           "when": "view == hpprime.calculator",
           "group": "navigation@0"
+        },
+        {
+          "command": "hpprime.cvOpenPanel",
+          "when": "view == hpprime.calcvault",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hpprime.cvPythonForOpen",
+          "when": "view == hpprime.calcvault",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hpprime.cvRefresh",
+          "when": "view == hpprime.calcvault",
+          "group": "navigation@3"
+        },
+        {
+          "command": "hpprime.cvSignIn",
+          "when": "view == hpprime.calcvault",
+          "group": "1_cv@1"
+        },
+        {
+          "command": "hpprime.cvSetServer",
+          "when": "view == hpprime.calcvault",
+          "group": "1_cv@2"
         }
       ],
       "view/item/context": [
@@ -344,6 +429,31 @@
           "command": "hpprime.newSharedLibrary",
           "when": "view == hpprime.apps && viewItem == shared",
           "group": "1_edit@1"
+        },
+        {
+          "command": "hpprime.cvCopyPython",
+          "when": "view == hpprime.calcvault && viewItem == cvCalc",
+          "group": "inline@1"
+        },
+        {
+          "command": "hpprime.cvShowPython",
+          "when": "view == hpprime.calcvault && viewItem == cvCalc",
+          "group": "1_cv@1"
+        },
+        {
+          "command": "hpprime.cvCopyPython",
+          "when": "view == hpprime.calcvault && viewItem == cvCalc",
+          "group": "1_cv@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "hpprime.cvShowPython",
+          "when": "false"
+        },
+        {
+          "command": "hpprime.cvUpdatePython",
+          "when": "resourceScheme == calcvault-py"
         }
       ]
     },
@@ -453,6 +563,16 @@
             "Never open it automatically"
           ],
           "description": "When to show the Virtual Calculator in a VS Code panel after it opens."
+        },
+        "hpprime.calcvaultUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Address of your CalcVault web app. Empty: use the one the CalcVault sync tool uses."
+        },
+        "hpprime.calcvaultConverterPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The `hpprime2/sync` folder of a CalcVault checkout. Used to convert calculators to Python when the server cannot do it yet. Empty: look in `~/security/calcvault`."
         }
       }
     },
@@ -486,6 +606,10 @@
         {
           "id": "hpprime.calculator",
           "name": "Calculator"
+        },
+        {
+          "id": "hpprime.calcvault",
+          "name": "CalcVault"
         }
       ]
     },
@@ -499,6 +623,21 @@
         "view": "hpprime.apps",
         "contents": "Open a folder to keep your HP Prime apps in, or create a new app.\n[Open Folder](command:workbench.action.files.openFolder)\n[Create App](command:hpprime.newApp)",
         "when": "workspaceFolderCount == 0"
+      },
+      {
+        "view": "hpprime.calcvault",
+        "contents": "Connect to your CalcVault web app to see your calculators as Python.\n[Set CalcVault Address](command:hpprime.cvSetServer)",
+        "when": "hpprime.cvState == noserver"
+      },
+      {
+        "view": "hpprime.calcvault",
+        "contents": "Sign in to CalcVault to see your calculators.\n[Sign In](command:hpprime.cvSignIn)\n[Open CalcVault](command:hpprime.cvOpenPanel)",
+        "when": "hpprime.cvState == signedout"
+      },
+      {
+        "view": "hpprime.calcvault",
+        "contents": "CalcVault could not be reached.\n[Try Again](command:hpprime.cvRefresh)\n[Set CalcVault Address](command:hpprime.cvSetServer)",
+        "when": "hpprime.cvState == error"
       }
     ]
   },
