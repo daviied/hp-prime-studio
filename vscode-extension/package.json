@@ -2,7 +2,7 @@
   "name": "hp-prime-studio",
   "displayName": "HP Prime Studio",
   "description": "Create Python apps for the HP Prime G2, edit them in VS Code, and send them to the calculator.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "publisher": "local",
   "license": "MIT",
   "engines": {
@@ -164,6 +164,12 @@
         "title": "New Library Folder",
         "category": "HP Prime",
         "icon": "$(new-folder)"
+      },
+      {
+        "command": "hpprime.showEmulator",
+        "title": "Show Virtual Calculator in VS Code",
+        "category": "HP Prime",
+        "icon": "$(window)"
       }
     ],
     "menus": {
@@ -226,6 +232,11 @@
           "command": "hpprime.setSharedFolder",
           "when": "view == hpprime.apps",
           "group": "1_shared@1"
+        },
+        {
+          "command": "hpprime.showEmulator",
+          "when": "view == hpprime.calculator",
+          "group": "navigation@0"
         }
       ],
       "view/item/context": [
@@ -427,6 +438,21 @@
           "default": "",
           "scope": "resource",
           "markdownDescription": "Folder for shared code and libraries. Absolute, or relative to the workspace folder (for example `../shared` for a folder next to it). Empty means `shared` in the workspace folder. Each subfolder is a library that apps can use on their own."
+        },
+        "hpprime.emulatorPanel": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Only when VS Code is connected remotely (for example through a tunnel)",
+            "Every time the Virtual Calculator opens",
+            "Never open it automatically"
+          ],
+          "description": "When to show the Virtual Calculator in a VS Code panel after it opens."
         }
       }
     },
@@ -475,5 +501,8 @@
         "when": "workspaceFolderCount == 0"
       }
     ]
-  }
+  },
+  "extensionKind": [
+    "workspace"
+  ]
 }

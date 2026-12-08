@@ -27,6 +27,10 @@ pip install -e python         # optional: hpprime for scripts outside VS Code
 
 Put constants and classes that several apps use in a `shared/` folder (**Create Shared Folder** in the Apps panel menu). They're copied into every app that lists the folder in `prime.json` `"shared"`, so `from constants import *` works in each app on the calculator. Subfolders of `shared/` are libraries that apps opt in to (**New Library Folder**), and **Set Shared Folder Location...** puts the shared folder anywhere, e.g. a parent folder used by several workspaces.
 
+## Remote use
+
+Run VS Code's tunnel on the Windows PC that has your code and the Virtual Calculator. From any other computer, the emulator shows in a VS Code panel and takes your clicks and keys. See [vscode-extension/README.md](vscode-extension/README.md#remote-use-vs-code-tunnel).
+
 ## How sending works
 
 | Target | Status |

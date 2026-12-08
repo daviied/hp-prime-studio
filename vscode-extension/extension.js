@@ -4,6 +4,7 @@ const path = require('path');
 const project = require('./lib/project');
 const deploy = require('./lib/deploy');
 const emulator = require('./lib/emulator');
+const emuview = require('./lib/emuview');
 const { convertIcon } = require('./lib/icon');
 const { AppsProvider, CalculatorProvider } = require('./lib/sidebar');
 
@@ -366,6 +367,7 @@ async function withEmulatorClosed(work, { confirm, openAfter } = {}) {
       if (exe) {
         progress.report({ message: 'reopening...' });
         emulator.launch(exe);
+        if (wantEmulatorPanel()) showEmulatorPanel();
       }
     }
   });
@@ -526,7 +528,8 @@ async function importIntoWorkspace(app, snapshotDir) {
 
 async function openEmulator() {
   if (await emulator.runningExe()) {
-    vscode.window.showInformationMessage('The Virtual Calculator is already open.');
+    if (wantEmulatorPanel()) showEmulatorPanel();
+    else vscode.window.showInformationMessage('The Virtual Calculator is already open.');
     return;
   }
   const exe = emulator.findExe(cfg().get('virtualCalculatorExe'));
@@ -535,6 +538,19 @@ async function openEmulator() {
     return;
   }
   emulator.launch(exe);
+  if (wantEmulatorPanel()) showEmulatorPanel();
+}
+
+// Show the emulator in a VS Code panel: by default only when VS Code is
+// connected to this machine remotely (a tunnel), where its window can't be
+// seen.
+function wantEmulatorPanel() {
+  const mode = cfg().get('emulatorPanel');
+  return mode === 'always' || (mode !== 'never' && !!vscode.env.remoteName);
+}
+
+function showEmulatorPanel() {
+  emuview.show(ctx.extensionPath, { log, onStart: () => openEmulator() });
 }
 
 // ------------------------------------------------------------- delete app
@@ -995,6 +1011,7 @@ function activate(context) {
   reg('hpprime.installUsbSupport', installUsbSupport);
   reg('hpprime.receiveVirtual', receiveFromEmulator);
   reg('hpprime.openVirtualCalculator', openEmulator);
+  reg('hpprime.showEmulator', showEmulatorPanel);
   reg('hpprime.deleteApp', deleteApp);
   reg('hpprime.setIcon', setIcon);
   reg('hpprime.createSharedLibrary', createSharedLibrary);
@@ -1051,6 +1068,8 @@ function activate(context) {
   }
 }
 
-function deactivate() {}
+function deactivate() {
+  emuview.dispose();
+}
 
 module.exports = { activate, deactivate };

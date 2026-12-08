@@ -49,6 +49,25 @@ Received apps keep their own settings in `base.hpapp`. Only Python apps can be r
 
 To make the emulator the default for 🚀 and `Ctrl+Alt+U`, set `hpprime.sendTarget` to `virtualCalculator`.
 
+## Remote use (VS Code tunnel)
+
+Keep your code, the Virtual Calculator, and the calculator's USB cable on one Windows PC, and work from any other computer.
+
+**On the Windows PC (once):**
+1. In VS Code, click the Accounts icon (bottom left) and select **Turn on Remote Tunnel Access...**. Sign in with GitHub, and select **Install as a service** so the tunnel starts when you sign in.
+2. Keep the PC signed in. The screen can be locked. To sign in on its own after a restart, use Windows automatic sign-in (for example Sysinternals Autologon).
+
+**On the other computer:**
+1. Install the **Remote - Tunnels** extension, then connect to the PC from the Remote Explorer. You can also use https://vscode.dev in a browser.
+2. Install HP Prime Studio in the tunnel: in the Extensions view, click **Install in Tunnel**, or use **Install from VSIX...** while you are connected.
+3. Open your apps folder (for example `Z:\code\Hp-Prime`).
+
+**Using the emulator remotely:** when the Virtual Calculator opens, it also opens in a **HP Prime Emulator** panel in VS Code. To open the panel yourself, use **Show in VS Code** in the Calculator view. Click the calculator's keys, or click the panel and type. The panel sends the picture only when the screen changes. Clicks and keys go to the emulator window directly, so the real mouse on the PC does not move. The setting `hpprime.emulatorPanel` controls when the panel opens (`auto` = only when connected remotely).
+
+**USB:** a calculator plugged into the PC works as usual.
+
+**If the panel says the emulator is not running and it does not open:** the tunnel is running without a desktop session. Start the tunnel from a Task Scheduler task with the trigger "At log on" (`code tunnel`) instead of the service.
+
 ## Shortcuts
 
 | Keys | Action |

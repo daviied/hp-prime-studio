@@ -39,7 +39,7 @@ class AppsProvider {
 function appItem(dir, root) {
   let name = path.basename(dir);
   try { name = project.readManifest(dir).name; } catch (_) { /* show folder name */ }
-  const item = new vscode.TreeItem(name, vscode.TreeItemCollapsibleState.Expanded);
+  const item = new vscode.TreeItem(name, vscode.TreeItemCollapsibleState.Collapsed);
   item.projectDir = dir;
   item.contextValue = 'app';
   item.iconPath = new vscode.ThemeIcon('package');
@@ -170,6 +170,7 @@ class CalculatorProvider {
     items.push(row('Send current app', 'rocket', 'to the emulator', { command: 'hpprime.sendVirtual', title: 'Send' }));
     items.push(row('Receive an app', 'cloud-download', 'into VS Code', { command: 'hpprime.receiveVirtual', title: 'Receive' }));
     items.push(row('Open Virtual Calculator', 'device-desktop', '', { command: 'hpprime.openVirtualCalculator', title: 'Open' }));
+    items.push(row('Show in VS Code', 'window', 'use it from this window', { command: 'hpprime.showEmulator', title: 'Show' }));
     return items;
   }
 }
